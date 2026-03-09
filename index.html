@@ -32,7 +32,7 @@
                 <p class="text-sm text-gray-500 mt-1">Sila masukkan No Kad Pengenalan</p>
             </div>
             <div class="mb-6">
-                <input class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-3.5 transition duration-200" id="ic_number" type="text" placeholder="Contoh: 800101010101" autocomplete="off">
+                <input class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-3.5 transition duration-200" id="ic_number" type="text" placeholder="Contoh: 850805135684" autocomplete="off">
             </div>
             <button onclick="login()" class="w-full text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-3.5 text-center shadow-md transition duration-300 transform hover:-translate-y-0.5">
                 Log Masuk Sistem
@@ -280,17 +280,21 @@
                 gred = "-";
                 tdGred.className = "py-4 px-6 text-center font-black text-gray-300 gred-paparan text-xl";
             } else {
-                if (markah >= 80) gred = "A";
-                else if (markah >= 70) gred = "B";
-                else if (markah >= 60) gred = "C";
-                else if (markah >= 50) gred = "D";
+                if (markah >= 90) gred = "A+";
+		else if (markah >= 80) gred = "A";
+		else if (markah >= 70) gred = "B-";
+		else if (markah >= 65) gred = "B+";
+                else if (markah >= 60) gred = "B";
+                else if (markah >= 55) gred = "C+";
+		else if (markah >= 50) gred = "B";
+                else if (markah >= 45) gred = "D";
                 else if (markah >= 40) gred = "E";
                 else gred = "G";
 
                 let warna = "text-blue-600";
-                if(gred === 'A') warna = "text-emerald-600";
+                if(gred === 'A+' , 'A', 'A-') warna = "text-emerald-600";
                 if(gred === 'G') warna = "text-red-600";
-                if(gred === 'B' || gred === 'C') warna = "text-amber-500";
+                if(gred === 'B+' || gred === 'C') warna = "text-amber-500";
                 
                 tdGred.className = `py-4 px-6 text-center font-black ${warna} gred-paparan text-xl drop-shadow-sm`;
             }
